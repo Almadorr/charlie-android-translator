@@ -1,0 +1,12 @@
+a7699d6a2e638a38791b2459cb0099c7577e6e5fca6b8ae916742c872a618b82  app/libs/sherpa-onnx-1.12.40.aar
+d2fece8dd42771f1df975c6c0445770d0c292bf7547c2cae04a6c0cc57540925  app/src/main/assets/asr/whisper/tiny-decoder.int8.onnx
+d24fb083ae3b1041fc24e97971d60e280c9342201fbb67b0ab428a8b4a51a434  app/src/main/assets/asr/whisper/tiny-encoder.int8.onnx
+b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126  app/src/main/assets/asr/whisper/tiny-tokens.txt
+d7fbd8c8f60c6f17a3741c3ff5b955d47754c7164b6935ba3e020e47ab0ed345  app/src/main/assets/asr/yue/decoder.onnx
+8bf7a4618dd5622b68b18444768af590c7a958e385ed2b60836ea166964c4a98  app/src/main/assets/asr/yue/encoder.onnx
+3886aa27beee1a845889453352786cc33f809a84e36c522e4b4e6b3492e90ee0  app/src/main/assets/asr/yue/joiner.onnx
+0f5545212b7042e8bca55e0b06295330dd19ec21f04c446e8a656ce7c930eee4  app/src/main/assets/asr/yue/tokens.txt
+dcbe1ffa0211e77ca6d3a80164df13fbda3ec00e47d12b9f449f89572df12136  app/src/main/assets/asr/ru/decoder.onnx
+eb6c12fbad810d5bc3e427802e604604c69b5943a91feebc43424dd09d9ec407  app/src/main/assets/asr/ru/encoder.int8.onnx
+93f2e1d12b78d53e7802f1606488c14bb3d764b15fadf5ef6c022f6ba1fa40f7  app/src/main/assets/asr/ru/joiner.int8.onnx
+93bbbc0bae6b78c0bbb743d4aa9fded3bb5ff3aac5f0200e3a769a5a05e0fdf6  app/src/main/assets/asr/ru/tokens.txt

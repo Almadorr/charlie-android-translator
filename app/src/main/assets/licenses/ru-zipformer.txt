@@ -1,0 +1,4 @@
+Russian speech model: Vosk Russian v0.54 by Alpha Cephei, Apache 2.0.
+https://huggingface.co/alphacep/vosk-model-ru
+INT8 files from the sherpa-onnx export, revision:
+https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-ru-int8-2025-04-20/tree/641de8d322c05b9087ad2927ccda4bda3cccc159

@@ -1,0 +1,44 @@
+plugins { id 'com.android.application' version '8.7.3' }
+android {
+ namespace 'ru.almador.charlietranslate'
+ compileSdk 35
+ buildToolsVersion "35.0.0"
+ defaultConfig {
+  applicationId 'ru.almador.charlietranslate.oss'
+  minSdk 31
+  targetSdk 35
+  versionCode 6
+  versionName '2.4'
+  ndk { abiFilters 'arm64-v8a' }
+ }
+ androidResources { noCompress 'onnx' }
+ compileOptions {
+  sourceCompatibility JavaVersion.VERSION_17
+  targetCompatibility JavaVersion.VERSION_17
+ }
+}
+dependencies {
+ implementation 'com.google.mlkit:translate:17.0.3'
+ implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.20'
+ implementation files('libs/sherpa-onnx-1.12.40.aar')
+}
+
+// Refuse to package missing or modified downloaded speech assets.
+tasks.register('verifySpeechAssets') {
+    doLast {
+        def manifest = rootProject.file('model-checksums.txt')
+        manifest.readLines('UTF-8').findAll { !it.trim().isEmpty() }.each { line ->
+            def parts = line.trim().split(/\s+/, 2)
+            if (parts.size() != 2 || !(parts[0] ==~ /[0-9a-f]{64}/)) throw new GradleException('Invalid speech asset checksum entry')
+            def file = rootProject.file(parts[1])
+            if (!file.isFile()) throw new GradleException('Missing asset: ' + parts[1] + '. Run prepare-models.sh.')
+            def digest = java.security.MessageDigest.getInstance('SHA-256')
+            file.withInputStream { stream ->
+                byte[] buffer = new byte[65536]; int n
+                while ((n = stream.read(buffer)) != -1) digest.update(buffer, 0, n)
+            }
+            if (digest.digest().encodeHex().toString() != parts[0]) throw new GradleException('Speech asset checksum mismatch: ' + parts[1])
+        }
+    }
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('verifySpeechAssets') }
